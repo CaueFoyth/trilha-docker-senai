@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Desafio 2</title>
+</head>
+<body>
+  <h1>Catálogo de Produtos</h1>
+  <p>Frontend (build estático) servido pelo Nginx, consumindo a API Node via <code>/api</code>.</p>
+  <ul id="lista"></ul>
+
+  <script>
+    async function carregar() {
+      const resposta = await fetch("/api/produtos");
+      const produtos = await resposta.json();
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      for (const p of produtos) {
+        const item = document.createElement("li");
+        item.textContent = `${p.nome} — R$ ${p.preco.toFixed(2)}`;
+        lista.appendChild(item);
+      }
+    }
+    carregar();
+  </script>
+</body>
+</html>

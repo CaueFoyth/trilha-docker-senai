@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 05 — Ambiente Docker</title>
+</head>
+<body>
+  <h1>Ambiente Docker do Módulo 05</h1>
+  <p>Frontend estático servido pelo Nginx, que também faz proxy reverso para a API.</p>
+  <button onclick="checar()">Checar API</button>
+  <pre id="saida"></pre>
+
+  <script>
+    async function checar() {
+      const resposta = await fetch("/api/status");
+      const dados = await resposta.json();
+      document.getElementById("saida").textContent = JSON.stringify(dados, null, 2);
+    }
+  </script>
+</body>
+</html>
